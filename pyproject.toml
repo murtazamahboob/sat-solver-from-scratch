@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sat-solver-from-scratch"
+version = "1.0.0"
+description = "SAT solver from scratch: a DPLL solver over CNF formulas with unit propagation, pure-literal elimination, chronological backtracking and a decision/propagation trace, cross-checked against a brute-force oracle on bundled fictional instances (graph colouring of an invented map, a 4x4 Sudoku encoded to CNF, pigeonhole UNSAT instances), with DIMACS-style text input/output. Standard library only, fully offline, fictional data only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+satsolve = "satsolver.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
