@@ -184,7 +184,7 @@ def check_sudoku(grid: tuple[tuple[int, ...], ...]) -> bool:
             return False
     for c in range(n):
         if {grid[r][c] for r in range(n)} != want:
-        return False
+            return False
     for br in (0, 2):
         for bc in (0, 2):
             box = {
@@ -198,6 +198,7 @@ def check_sudoku(grid: tuple[tuple[int, ...], ...]) -> bool:
 # --------------------------------------------------------------------------
 # Pigeonhole (known UNSAT)
 # --------------------------------------------------------------------------
+
 
 def pigeonhole_formula(pigeons: int, holes: int) -> Formula:
     """CNF for putting ``pigeons`` pigeons into ``holes`` holes, one each.
@@ -223,6 +224,7 @@ def pigeonhole_formula(pigeons: int, holes: int) -> Formula:
 # --------------------------------------------------------------------------
 # Seeded random CNF (for oracle cross-checks)
 # --------------------------------------------------------------------------
+
 
 def random_cnf(
     n_vars: int, n_clauses: int, clause_len: int = 3, seed: int = 0
